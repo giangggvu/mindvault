@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "202611270839",
+  "dataset": "demo-fixture (NOT UIT-VSMEC, retrain before release)",
+  "labels": [
+    "enjoyment",
+    "sadness",
+    "anger",
+    "fear",
+    "disgust",
+    "surprise",
+    "other"
+  ],
+  "labelsVi": {
+    "enjoyment": "Vui",
+    "sadness": "Buồn",
+    "anger": "Giận",
+    "fear": "Sợ",
+    "disgust": "Ghê sợ",
+    "surprise": "Ngạc nhiên",
+    "other": "Khác"
+  },
+  "featurizer": {
+    "type": "tfidf-syllable-v1",
+    "file": "featurizer.json"
+  },
+  "classifier": {
+    "file": "classifier.onnx",
+    "input": "features",
+    "output": "probabilities"
+  },
+  "metrics": {
+    "macroF1": 0.8476,
+    "baselineMacroF1": 0.0357,
+    "accuracy": 0.8571
+  }
+}

@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # onnxruntime-node (used only by the Jest parity test) would otherwise
+  # download optional CUDA binaries during `npm ci`.
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+  ONNXRUNTIME_NODE_INSTALL: skip
+
+jobs:
+  model:
+    name: Model (Python)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: model/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest -q
+
+  app:
+    name: App (lint, types, tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Test (includes the 20-sentence app ↔ Python parity test)
+        run: npm run test:ci
+
+  android:
+    name: Android APK
+    needs: [model, app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to attach the APK to a GitHub Release on tags
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Generate native project
+        env:
+          CI: '1'
+          MINDVAULT_OFFLINE_BUILD: '1' # strips the INTERNET permission
+        run: npx expo prebuild --platform android --no-install
+      - name: Build APK
+        working-directory: android
+        # Release build type so the JS bundle is inside the APK (works with no
+        # Metro server and no network), signed with the debug keystore.
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+      - name: Rename APK
+        run: |
+          NAME="mindvault-${GITHUB_REF_NAME//\//-}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$NAME"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mindvault-apk
+          path: ${{ env.APK_NAME }}
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.APK_NAME }}
+          generate_release_notes: true

@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "MindVault",
+    "slug": "mindvault",
+    "scheme": "mindvault",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "io.github.giangggvu.mindvault"
+    },
+    "android": {
+      "package": "io.github.giangggvu.mindvault",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EEFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-asset",
+      "expo-sharing",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "MindVault dùng Face ID để khoá nhật ký của bạn."
+        }
+      ],
+      "onnxruntime-react-native"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

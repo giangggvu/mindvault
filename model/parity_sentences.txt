@@ -1,0 +1,22 @@
+# 20 diary-style sentences used by the app <-> Python parity test.
+# The TypeScript featurizer + ONNX model must reproduce Python's output on each.
+Hôm nay mình được khen trước cả lớp, vui quá trời!
+Sáng nay trời mưa, mình thấy buồn và hơi cô đơn.
+Bực mình ghê, xe buýt trễ 40 phút mà không ai nói gì.
+Tối nay ở nhà một mình, nghe tiếng động lạ ngoài cửa nên sợ lắm.
+Đồ ăn ở căng tin hôm nay bẩn kinh khủng, nhìn mà muốn ói.
+Không thể tin được, bạn thân từ hồi cấp 3 tự nhiên gọi điện cho mình!
+Hôm nay mình đi chợ, nấu cơm rồi đọc sách đến 10 giờ.
+Cả nhà đi biển, cười suốt cả ngày luôn :)))
+Nhớ bà quá, giá mà bà còn ở đây.
+Sao người ta có thể nói dối trắng trợn như vậy chứ, tức điên lên được.
+Mai thi rồi mà chưa học xong, lo lắng mất ngủ.
+Thấy cảnh đó mà ghê tởm, không muốn nhắc lại nữa.
+Ủa, sao hôm nay cửa hàng đóng cửa sớm vậy?
+Mình đã nộp hồ sơ du học, giờ chỉ chờ kết quả thôi.
+Được nhận học bổng rồi!!! Hạnh phúc muốn khóc.
+Thất vọng về bản thân vì lại bỏ lỡ cơ hội.
+ĐI LÀM VỀ MỆT MỎI, chẳng muốn nói chuyện với ai.
+Bất ngờ ghê, cả nhóm tổ chức sinh nhật cho mình mà mình không biết.
+Đêm qua mơ thấy ác mộng, giật mình tỉnh dậy tim đập thình thịch.
+Uống cà phê với bạn, nói chuyện linh tinh về phim và nhạc.

@@ -1,0 +1,99 @@
+{
+  "dataset": "demo-fixture (NOT UIT-VSMEC, retrain before release)",
+  "n_test": 14,
+  "accuracy": 0.8571428571428571,
+  "macro_f1": 0.8476190476190476,
+  "weighted_f1": 0.8476190476190476,
+  "baseline": {
+    "strategy": "always predict the most frequent training label",
+    "label": "enjoyment",
+    "accuracy": 0.14285714285714285,
+    "macro_f1": 0.03571428571428571
+  },
+  "per_class_f1": {
+    "enjoyment": 0.6666666666666666,
+    "sadness": 0.8,
+    "anger": 0.6666666666666666,
+    "fear": 1.0,
+    "disgust": 0.8,
+    "surprise": 1.0,
+    "other": 1.0
+  },
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "labels": [
+    "enjoyment",
+    "sadness",
+    "anger",
+    "fear",
+    "disgust",
+    "surprise",
+    "other"
+  ],
+  "best_c": 2.0,
+  "validation_macro_f1": 0.9238095238095239,
+  "vocabulary_size": 588
+}
