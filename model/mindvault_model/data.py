@@ -91,13 +91,15 @@ def load_hf() -> dict[str, pd.DataFrame]:
     files = [f for f in list_repo_files(HF_REPO, repo_type="dataset") if f.endswith(".csv")]
     out: dict[str, pd.DataFrame] = {}
     for split in SPLITS:
-        keys = ("valid",) if split == "validation" else (split,)
+        keys = ("valid", "val") if split == "validation" else (split,)
         match = next((f for f in files if any(k in Path(f).stem.lower() for k in keys)), None)
         if match is None:
             raise FileNotFoundError(f"No CSV for split '{split}' in {HF_REPO}: {files}")
         local = hf_hub_download(HF_REPO, match, repo_type="dataset")
-        df = pd.read_csv(local)
-        df["label"] = df["label"].astype(int).map(HF_LABEL_MAP)
+        df = _read_any(Path(local))
+        # Some versions of the mirror store names ("Other"), others integers.
+        if pd.api.types.is_numeric_dtype(df["label"]):
+            df["label"] = df["label"].astype(int).map(HF_LABEL_MAP)
         out[split] = _clean(df)
     return out
 

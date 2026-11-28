@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "202611270839",
-  "dataset": "demo-fixture (NOT UIT-VSMEC, retrain before release)",
+  "modelVersion": "202611281051",
+  "dataset": "UIT-VSMEC",
   "labels": [
     "enjoyment",
     "sadness",
@@ -30,8 +30,8 @@
     "output": "probabilities"
   },
   "metrics": {
-    "macroF1": 0.8476,
-    "baselineMacroF1": 0.0357,
-    "accuracy": 0.8571
+    "macroF1": 0.5466,
+    "baselineMacroF1": 0.0622,
+    "accuracy": 0.5527
   }
 }

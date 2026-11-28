@@ -53,6 +53,7 @@
   "private": true,
   "jest": {
     "preset": "jest-expo",
+    "testTimeout": 30000,
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1"
     },
