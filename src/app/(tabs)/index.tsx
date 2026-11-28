@@ -99,7 +99,8 @@ export default function WriteScreen() {
       {classifier.status === 'loading' && <Text style={font.small}>Đang tải mô hình…</Text>}
       {modelFailed && (
         <Text style={font.small}>
-          Không tải được mô hình nhận diện. Bạn vẫn có thể tự chọn cảm xúc bên dưới.
+          Không tải được mô hình nhận diện. Bạn vẫn có thể tự chọn cảm xúc bên dưới. (
+          {classifier.message})
         </Text>
       )}
 

@@ -1,6 +1,5 @@
 import { Asset } from 'expo-asset';
 import { File } from 'expo-file-system';
-import { InferenceSession, Tensor } from 'onnxruntime-react-native';
 
 import { EmotionClassifier, type ModelManifest } from './classifier';
 import type { FeaturizerSpec } from './featurizer';
@@ -14,6 +13,12 @@ const ONNX_MODULE = require('../../assets/model/classifier.onnx') as number;
 
 /** Load the bundled model. Everything is on-device; no network is used. */
 export async function loadClassifier(): Promise<EmotionClassifier> {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { InferenceSession, Tensor } =
+    require('onnxruntime-react-native') as typeof import('onnxruntime-react-native');
+  if ((globalThis as { OrtApi?: unknown }).OrtApi === undefined) {
+    throw new Error('ONNX Runtime native module is not installed (OrtApi missing)');
+  }
   const [asset] = await Asset.loadAsync(ONNX_MODULE);
   if (!asset?.localUri) throw new Error('Could not read the bundled model file');
 
